@@ -1,0 +1,37 @@
+/* 1. Variables: los colores de la página en un solo lugar */
+:root {
+  --color-fondo: hsl(220, 30%, 96%);
+  --color-texto: hsl(220, 30%, 15%);
+  --color-principal: hsl(250, 60%, 40%);
+  --color-principal-oscuro: hsl(250, 60%, 30%);
+  --color-tarjeta: hsl(0, 0%, 100%);
+  --color-foco: hsl(40, 100%, 30%);
+}
+
+/* 2. Base */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+/* 3. Encabezado, contenido y pie */
+.encabezado,
+.pie {
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.encabezado h1 {
+  margin: 0;
+  color: var(--color-principal);
+}
+
+.contenido {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
