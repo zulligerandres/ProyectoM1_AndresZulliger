@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Paletas</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="encabezado">
+    <h1>Generador de Paletas</h1>
+    <p>Elegí cuántos colores querés y tocá "Generar paleta".</p>
+  </header>
+
+  <main class="contenido">
+    <section class="controles">
+      <h2>Opciones</h2>
+
+      <label for="cantidad">Cantidad de colores</label>
+      <select id="cantidad">
+        <option value="6">6</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+      </select>
+
+      <button id="boton-generar" class="boton" type="button">Generar paleta</button>
+    </section>
+
+    <section>
+      <h2>Tu paleta</h2>
+      <ul id="paleta" class="paleta"></ul>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Proyecto Integrador M1 · Henry · Andrés Zulliger</p>
+  </footer>
+</body>
+</html>
