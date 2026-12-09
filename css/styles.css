@@ -6,6 +6,7 @@
   --color-principal-oscuro: hsl(250, 60%, 30%);
   --color-tarjeta: hsl(0, 0%, 100%);
   --color-foco: hsl(40, 100%, 30%);
+  --color-borde: hsl(220, 20%, 85%);
 }
 
 /* 2. Base */
@@ -34,4 +35,68 @@ body {
   max-width: 60rem;
   margin: 0 auto;
   padding: 0 1.5rem;
+}
+
+/* 4. Controles */
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: var(--color-tarjeta);
+  border-radius: 0.5rem;
+}
+
+.controles h2 {
+  width: 100%;
+  margin: 0;
+}
+
+.controles select {
+  padding: 0.4rem;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.boton {
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: white;
+  background-color: var(--color-principal);
+  border: none;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background-color: var(--color-principal-oscuro);
+}
+
+/* 5. Paleta */
+.paleta {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tarjeta {
+  overflow: hidden;
+  background-color: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: 0.5rem;
+}
+
+.muestra {
+  height: 7rem;
+}
+
+.codigo {
+  margin: 0;
+  padding: 0.6rem;
+  font-family: monospace;
+  text-align: center;
 }
