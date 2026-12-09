@@ -5,7 +5,7 @@
   --color-principal: hsl(250, 60%, 40%);
   --color-principal-oscuro: hsl(250, 60%, 30%);
   --color-tarjeta: hsl(0, 0%, 100%);
-  --color-foco: hsl(40, 100%, 50%);
+  --color-foco: hsl(40, 100%, 30%);
 }
 
 /* 2. Base */
