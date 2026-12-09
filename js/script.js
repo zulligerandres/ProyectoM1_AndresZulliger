@@ -21,5 +21,46 @@ function generarHex() {
   return color;
 }
 
-// Prueba: recargá la página varias veces y mirá la consola
-console.log('Color de prueba:', generarHex());
+// 5. Arma la lista de colores (solo datos, no toca la página)
+function generarColores(total) {
+  const colores = [];
+  for (let i = 0; i < total; i++) {
+    colores.push(generarHex());
+  }
+  return colores;
+}
+
+// 6. Crea la tarjeta de un color (muestra + código)
+function crearTarjeta(color) {
+  const tarjeta = document.createElement('li');
+  tarjeta.classList.add('tarjeta');
+
+  const muestra = document.createElement('div');
+  muestra.classList.add('muestra');
+  muestra.style.backgroundColor = color;
+
+  const codigo = document.createElement('p');
+  codigo.classList.add('codigo');
+  codigo.textContent = color;
+
+  tarjeta.appendChild(muestra);
+  tarjeta.appendChild(codigo);
+  return tarjeta;
+}
+
+// 7. Muestra los colores en pantalla
+function mostrarPaleta(colores) {
+  paleta.textContent = '';
+  colores.forEach(function (color) {
+    paleta.appendChild(crearTarjeta(color));
+  });
+}
+
+// 8. Lo que pasa al hacer clic en el botón
+function generarPaleta() {
+  const total = Number(cantidad.value); // el value del select es texto: lo pasamos a número
+  const colores = generarColores(total);
+  mostrarPaleta(colores);
+}
+
+botonGenerar.addEventListener('click', generarPaleta);
