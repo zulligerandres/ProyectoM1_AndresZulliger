@@ -1,5 +1,6 @@
 // 1. Elementos de la página
 const cantidad = document.getElementById('cantidad');
+const formato = document.getElementById('formato');
 const botonGenerar = document.getElementById('boton-generar');
 const paleta = document.getElementById('paleta');
 
@@ -21,11 +22,20 @@ function generarHex() {
   return color;
 }
 
+// 4b. Color HSL: matiz 0-359, saturación 40-100 %, luz 25-75 %
+function generarHsl() {
+  const matiz = numeroAleatorio(0, 359);
+  const saturacion = numeroAleatorio(40, 100);
+  const luz = numeroAleatorio(25, 75);
+  return 'hsl(' + matiz + ', ' + saturacion + '%, ' + luz + '%)';
+}
+
 // 5. Arma la lista de colores (solo datos, no toca la página)
-function generarColores(total) {
+function generarColores(total, tipo) {
   const colores = [];
   for (let i = 0; i < total; i++) {
-    colores.push(generarHex());
+    const color = tipo === 'hsl' ? generarHsl() : generarHex();
+    colores.push(color);
   }
   return colores;
 }
@@ -59,7 +69,7 @@ function mostrarPaleta(colores) {
 // 8. Lo que pasa al hacer clic en el botón
 function generarPaleta() {
   const total = Number(cantidad.value); // el value del select es texto: lo pasamos a número
-  const colores = generarColores(total);
+  const colores = generarColores(total, formato.value);
   mostrarPaleta(colores);
 }
 
