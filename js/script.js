@@ -3,6 +3,7 @@ const cantidad = document.getElementById('cantidad');
 const formato = document.getElementById('formato');
 const botonGenerar = document.getElementById('boton-generar');
 const paleta = document.getElementById('paleta');
+const mensaje = document.getElementById('mensaje');
 
 // 2. Caracteres posibles de un color HEX
 const caracteres = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'];
@@ -66,11 +67,21 @@ function mostrarPaleta(colores) {
   });
 }
 
-// 8. Lo que pasa al hacer clic en el botón
+// 8. Mensaje de feedback que desaparece solo a los 2 segundos
+function mostrarMensaje(texto) {
+  mensaje.textContent = texto;
+  mensaje.classList.add('visible');
+  setTimeout(function () {
+    mensaje.classList.remove('visible');
+  }, 2000);
+}
+
+// 9. Lo que pasa al hacer clic en el botón
 function generarPaleta() {
   const total = Number(cantidad.value); // el value del select es texto: lo pasamos a número
   const colores = generarColores(total, formato.value);
   mostrarPaleta(colores);
+  mostrarMensaje('¡Listo! Paleta de ' + total + ' colores generada.');
 }
 
 botonGenerar.addEventListener('click', generarPaleta);

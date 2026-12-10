@@ -100,3 +100,16 @@ body {
   font-family: monospace;
   text-align: center;
 }
+
+/* 6. Mensaje de feedback */
+.mensaje {
+  min-height: 1.6rem;
+  font-weight: bold;
+  color: var(--color-principal);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.mensaje.visible {
+  opacity: 1;
+}
