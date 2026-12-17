@@ -120,3 +120,13 @@ select:focus-visible {
   outline: 3px solid var(--color-foco);
   outline-offset: 2px;
 }
+
+/* 8. Animación sutil al pasar el mouse por una tarjeta */
+.tarjeta {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px hsla(220, 30%, 15%, 0.2);
+}
