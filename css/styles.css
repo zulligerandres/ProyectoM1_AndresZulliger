@@ -130,3 +130,15 @@ select:focus-visible {
   transform: translateY(-4px);
   box-shadow: 0 6px 14px hsla(220, 30%, 15%, 0.2);
 }
+
+/* 9. Celular: los controles uno debajo del otro */
+@media (max-width: 600px) {
+  .controles {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .paleta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
