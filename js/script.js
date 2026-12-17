@@ -62,10 +62,16 @@ function crearTarjeta(item) {
   muestra.classList.add('muestra');
   muestra.style.backgroundColor = item.color;
 
-  const codigo = document.createElement('p');
+  const codigo = document.createElement('button');
   codigo.classList.add('codigo');
+  codigo.type = 'button';
   codigo.textContent = item.color;
-
+  codigo.title = 'Copiar código';
+  codigo.setAttribute('aria-label', 'Copiar ' + item.color);
+  codigo.addEventListener('click', function () {
+    navigator.clipboard.writeText(item.color);
+    mostrarMensaje('Copiaste ' + item.color);
+  });
   const botonBloqueo = document.createElement('button');
   botonBloqueo.classList.add('boton-bloqueo');
   botonBloqueo.type = 'button';

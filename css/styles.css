@@ -161,3 +161,23 @@ select:focus-visible {
 .tarjeta.bloqueada {
   outline: 3px solid var(--color-principal);
 }
+
+/* 11. El código del color es un botón para copiarlo */
+button.codigo {
+  display: block;
+  width: 100%;
+  color: var(--color-texto);
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button.codigo:hover {
+  text-decoration: underline;
+}
+
+/* 12. El foco del código se dibuja hacia adentro (la tarjeta lo recortaba) */
+button.codigo:focus-visible {
+  outline-offset: -3px;
+}
