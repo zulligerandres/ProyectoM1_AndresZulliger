@@ -113,3 +113,10 @@ body {
 .mensaje.visible {
   opacity: 1;
 }
+
+/* 7. Foco visible: se ve al navegar con la tecla Tab */
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 2px;
+}
