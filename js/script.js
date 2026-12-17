@@ -85,3 +85,10 @@ function generarPaleta() {
 }
 
 botonGenerar.addEventListener('click', generarPaleta);
+
+// 10. También se regenera al cambiar la cantidad o el formato (evento change, L5)
+cantidad.addEventListener('change', generarPaleta);
+formato.addEventListener('change', generarPaleta);
+
+// 11. La página arranca con una paleta ya generada
+generarPaleta();
