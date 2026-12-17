@@ -5,6 +5,9 @@ const botonGenerar = document.getElementById('boton-generar');
 const paleta = document.getElementById('paleta');
 const mensaje = document.getElementById('mensaje');
 
+// Estado: la paleta que se ve ahora en pantalla
+let paletaActual = [];
+
 // 2. Caracteres posibles de un color HEX
 const caracteres = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'];
 
@@ -31,39 +34,66 @@ function generarHsl() {
   return 'hsl(' + matiz + ', ' + saturacion + '%, ' + luz + '%)';
 }
 
-// 5. Arma la lista de colores (solo datos, no toca la página)
+// 5. Arma la lista de colores. Los colores bloqueados se mantienen.
+//    Cada color es un objeto: { color: '#A3F09C', bloqueado: false }
 function generarColores(total, tipo) {
   const colores = [];
   for (let i = 0; i < total; i++) {
-    const color = tipo === 'hsl' ? generarHsl() : generarHex();
-    colores.push(color);
+    const anterior = paletaActual[i];
+    if (anterior && anterior.bloqueado) {
+      colores.push(anterior);
+    } else {
+      const color = tipo === 'hsl' ? generarHsl() : generarHex();
+      colores.push({ color: color, bloqueado: false });
+    }
   }
   return colores;
 }
 
-// 6. Crea la tarjeta de un color (muestra + código)
-function crearTarjeta(color) {
+// 6. Crea la tarjeta de un color (muestra + código + candado)
+function crearTarjeta(item) {
   const tarjeta = document.createElement('li');
   tarjeta.classList.add('tarjeta');
+  if (item.bloqueado) {
+    tarjeta.classList.add('bloqueada');
+  }
 
   const muestra = document.createElement('div');
   muestra.classList.add('muestra');
-  muestra.style.backgroundColor = color;
+  muestra.style.backgroundColor = item.color;
 
   const codigo = document.createElement('p');
   codigo.classList.add('codigo');
-  codigo.textContent = color;
+  codigo.textContent = item.color;
+
+  const botonBloqueo = document.createElement('button');
+  botonBloqueo.classList.add('boton-bloqueo');
+  botonBloqueo.type = 'button';
+  actualizarBotonBloqueo(botonBloqueo, item.bloqueado);
+  botonBloqueo.addEventListener('click', function () {
+    item.bloqueado = !item.bloqueado;
+    tarjeta.classList.toggle('bloqueada');
+    actualizarBotonBloqueo(botonBloqueo, item.bloqueado);
+  });
 
   tarjeta.appendChild(muestra);
   tarjeta.appendChild(codigo);
+  tarjeta.appendChild(botonBloqueo);
   return tarjeta;
 }
 
-// 7. Muestra los colores en pantalla
+// 6b. Cambia el texto y el estado del botón de candado
+function actualizarBotonBloqueo(boton, bloqueado) {
+  boton.textContent = bloqueado ? '🔒 Bloqueado' : '🔓 Bloquear';
+  boton.setAttribute('aria-pressed', bloqueado);
+}
+
+// 7. Muestra los colores en pantalla y recuerda cuál es la paleta actual
 function mostrarPaleta(colores) {
+  paletaActual = colores;
   paleta.textContent = '';
-  colores.forEach(function (color) {
-    paleta.appendChild(crearTarjeta(color));
+  colores.forEach(function (item) {
+    paleta.appendChild(crearTarjeta(item));
   });
 }
 
