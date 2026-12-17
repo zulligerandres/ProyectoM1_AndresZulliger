@@ -4,6 +4,8 @@ const formato = document.getElementById('formato');
 const botonGenerar = document.getElementById('boton-generar');
 const paleta = document.getElementById('paleta');
 const mensaje = document.getElementById('mensaje');
+const botonGuardar = document.getElementById('boton-guardar');
+const listaGuardadas = document.getElementById('guardadas');
 
 // Estado: la paleta que se ve ahora en pantalla
 let paletaActual = [];
@@ -72,6 +74,7 @@ function crearTarjeta(item) {
     navigator.clipboard.writeText(item.color);
     mostrarMensaje('Copiaste ' + item.color);
   });
+
   const botonBloqueo = document.createElement('button');
   botonBloqueo.classList.add('boton-bloqueo');
   botonBloqueo.type = 'button';
@@ -128,3 +131,45 @@ formato.addEventListener('change', generarPaleta);
 
 // 11. La página arranca con una paleta ya generada
 generarPaleta();
+
+// 12. Paletas guardadas en el navegador (localStorage)
+function leerGuardadas() {
+  const texto = localStorage.getItem('paletas');
+  if (texto === null) {
+    return [];
+  }
+  return JSON.parse(texto);
+}
+
+function mostrarGuardadas() {
+  listaGuardadas.textContent = '';
+  leerGuardadas().forEach(function (colores) {
+    const fila = document.createElement('li');
+    fila.classList.add('guardada');
+    colores.forEach(function (color) {
+      const cuadradito = document.createElement('span');
+      cuadradito.classList.add('mini-muestra');
+      cuadradito.style.backgroundColor = color;
+      cuadradito.title = color;
+      cuadradito.setAttribute('role', 'img');
+      cuadradito.setAttribute('aria-label', color);
+      fila.appendChild(cuadradito);
+    });
+    listaGuardadas.appendChild(fila);
+  });
+}
+
+function guardarPaleta() {
+  const guardadas = leerGuardadas();
+  const colores = [];
+  paletaActual.forEach(function (item) {
+    colores.push(item.color);
+  });
+  guardadas.push(colores);
+  localStorage.setItem('paletas', JSON.stringify(guardadas));
+  mostrarGuardadas();
+  mostrarMensaje('Paleta guardada.');
+}
+
+botonGuardar.addEventListener('click', guardarPaleta);
+mostrarGuardadas();

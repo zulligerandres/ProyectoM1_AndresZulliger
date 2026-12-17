@@ -181,3 +181,35 @@ button.codigo:hover {
 button.codigo:focus-visible {
   outline-offset: -3px;
 }
+
+/* 13. Paletas guardadas */
+.boton-secundario {
+  color: var(--color-principal);
+  background-color: var(--color-tarjeta);
+  border: 2px solid var(--color-principal);
+}
+
+.boton-secundario:hover {
+  background-color: var(--color-fondo);
+}
+
+.guardadas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.guardada {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap; 
+}
+
+.mini-muestra {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.25rem;
+  border: 1px solid var(--color-borde);
+}
